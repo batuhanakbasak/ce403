@@ -1,0 +1,7 @@
+exp=memory version=seq kB=5964
+exp=memory version=omp_diag kB=6740
+exp=memory version=omp_tiled kB=6400
+exp=memory version=mpi_sw_largest_rank_of_8 kB=12736
+exp=memory version=mpi_sw_all_8_ranks kB=93992
+exp=memory version=cuda_opt_host kB=120348
+exp=memory version=cuda_opt_device kB=2149
