@@ -13,7 +13,7 @@ foreach ($s in 'src/seq','src/omp_diag','src/omp_tiled','src/d3_seq','src/d3_omp
     if ($LASTEXITCODE) {throw $s}
 }
 foreach ($s in 'mpi_sw','mpi_pingpong') {
-    gcc -O3 -march=native -I "$env:I_MPI_ROOT\include" "src/$s.c" "$env:I_MPI_ROOT\lib\impi.lib" -o "bin/impi/$s.exe"
+    gcc -O3 -march=native -I "$env:I_MPI_ROOT\include" "src/$s.c" "$env:I_MPI_ROOT\lib\impi.lib" -lpsapi -o "bin/impi/$s.exe"
     if ($LASTEXITCODE) {throw $s}
 }
 $vc=(Get-Item 'C:\Program Files*\Microsoft Visual Studio\*\*\VC\Auxiliary\Build\vcvars64.bat')[0].FullName

@@ -17,7 +17,9 @@ typedef unsigned long long u64;
 
 struct Rows { unsigned *sum; int *best; int *j; };            /* index 1..N */
 
+static size_t g_dev_bytes = 0;                                /* device bytes allocated by dev_zeros */
 template <class X> static X *dev_zeros(size_t n) {
+    g_dev_bytes += n * sizeof(X);
     X *p; CHECK(cudaMalloc((void **)&p, n * sizeof(X))); CHECK(cudaMemset(p, 0, n * sizeof(X))); return p;
 }
 static char *dev_seq(uint32_t sid, int n) {                   /* 1-based on the device */
@@ -79,6 +81,7 @@ static void finish(int N, Rows R, GpuTimer &tm) {
         r.i = (int)(0xFFFFFFFFu - (unsigned)key);
         CHECK(cudaMemcpy(&r.j, R.j + r.i, sizeof(int), cudaMemcpyDeviceToHost));
     }
+    if (getenv("CE403_GPU_MEM")) fprintf(stderr, "gpu_alloc_bytes=%zu\n", g_dev_bytes);
     result_print(&r, t);
 }
 #endif

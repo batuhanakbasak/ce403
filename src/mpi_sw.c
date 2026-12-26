@@ -4,6 +4,11 @@
  * Message rank r -> r+1 for one block row: msg[0] = corner, msg[1..h] = last column. */
 #include <mpi.h>
 #include "block.h"
+#ifdef _WIN32
+#include <windows.h>
+#include <psapi.h>
+#endif
+
 
 /* Reduction operator for (score, i, j). MPI_MAXLOC carries only one index and on equal scores
  * picks the smallest index, so with j (or the rank) as index it can return a larger i.
@@ -64,6 +69,13 @@ int main(int argc, char **argv) {
     if (rank == 0) { g.best = glo[0]; g.i = glo[1]; g.j = glo[2]; result_print(&g, tmax); }
     MPI_Op_free(&op); MPI_Type_free(&triple);
     free(A); free(B); free(row); free(msg);
+#ifdef _WIN32
+    if (getenv("CE403_MEM")) {                         /* peak working set of this rank, for the memory table */
+        PROCESS_MEMORY_COUNTERS pmc;
+        if (GetProcessMemoryInfo(GetCurrentProcess(), &pmc, sizeof pmc))
+            fprintf(stderr, "rank=%d peak_kB=%zu\n", rank, (size_t)(pmc.PeakWorkingSetSize / 1024));
+    }
+#endif
     MPI_Finalize();
     return 0;
 }
