@@ -151,7 +151,8 @@ if ti and op:
     ax.plot(xs, [C / ti[x] / 1e9 for x in xs], "o-", label="tiled")
     for K in sorted({k for _, k in op}):
         q = sorted(t for t, k in op if k == K); ax.plot(q, [C / op[(t, K)] / 1e9 for t in q], "s-", ms=4, label="optimized, W = %dT" % K)
-    ticks(ax, xs); save(f, ax, "cuda")
+    ticks(ax, xs); ax.legend(fontsize=7, frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.2)); ax.set_ylim(0, None)
+    f.savefig(os.path.join(figdir, "cuda.pdf")); plt.close(f)
 if nv: summary.append(("CUDA naive", "--", nv, cells("cuda_naive"), gb))
 if ti: b = min(ti, key=ti.get); summary.append(("CUDA tiled", "$T=%d$" % b, ti[b], cells("cuda_tiled"), gb))
 if op: b = min(op, key=op.get); summary.append(("CUDA optimized", "$T=%d, K=%d$" % b, op[b], cells("cuda_opt"), gb))
@@ -176,6 +177,10 @@ with open(os.path.join(repdir, "results.tex"), "w") as f:
     for n in names: f.write("\\newcommand{\\res%s}{%s}\n" % (n, macros.get(n, "\\TODO{run}")))
     f.write("\\newcommand{\\ressummary}{%\n" + "\n".join("%s & %s & %.5f & %.2f & %.1f \\\\" % (a, b, t, c / t / 1e9, s / t) for a, b, t, c, s in summary) + "}\n")
     f.write("\\newcommand{\\resscaling}{%\n" + "\n".join(tab) + "}\n")
+    labels = [("seq", "Sequential"), ("omp_diag", "OpenMP anti-diagonal, 12 threads"), ("omp_tiled", "OpenMP tiled, 12 threads"),
+              ("mpi_sw_largest_rank_of_8", "MPI, largest of 8 ranks"), ("mpi_sw_all_8_ranks", "MPI, sum of 8 ranks"),
+              ("cuda_opt_host", "CUDA optimized, host process"), ("cuda_opt_device", "CUDA optimized, device allocations")]
+    f.write("\\newcommand{\\resmemtable}{%\n" + "\n".join("%s & %.1f \\\\" % (t, mem[k] / 1024) for k, t in labels if k in mem) + "}\n")
     f.write("\\newcommand{\\resmemory}{%s}\n" % (", ".join("%s %.1f MiB" % (k.replace("_", "\\_"), v / 1024) for k, v in mem.items()) or "\\TODO{run}"))
 with open(os.path.join(repdir, "summary.md"), "w") as f:
     f.write("| Version | Setting | Time (s) | GCUPS | Speedup |\n|---|---|---|---|---|\n")
