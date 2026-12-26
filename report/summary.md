@@ -1,14 +1,14 @@
 | Version | Setting | Time (s) | GCUPS | Speedup |
 |---|---|---|---|---|
-| Sequential | -- | 0.17300 | 0.58 | 1.0 |
-| OpenMP anti-diagonal | 1 thread | 0.10500 | 0.95 | 1.6 |
-| OpenMP tiled | 12 threads | 0.03800 | 2.63 | 4.6 |
-| MPI pipeline | 4 ranks | 0.05268 | 1.90 | 3.3 |
-| CUDA naive | -- | 0.15659 | 0.64 | 1.1 |
-| CUDA tiled | T=256 | 0.00834 | 12.00 | 20.8 |
-| CUDA optimized | T=256, K=1 | 0.00458 | 21.82 | 37.8 |
-| D3 sequential | -- | 0.15500 | 0.65 | 1.0 |
-| D3 OpenMP wave | 1 thread | 0.12700 | 0.79 | 1.2 |
-| D3 OpenMP tiled | 12 threads | 0.05500 | 1.82 | 2.8 |
-| D3 CUDA wave | -- | 0.25303 | 0.40 | 0.6 |
-| D3 CUDA tiled | T=128 | 0.00725 | 13.79 | 21.4 |
+| Sequential | -- | 15.46800 | 0.65 | 1.0 |
+| OpenMP anti-diagonal | 4 threads | 6.93300 | 1.44 | 2.2 |
+| OpenMP tiled | 12 threads | 2.07000 | 4.83 | 7.5 |
+| MPI pipeline | 12 ranks | 2.38062 | 4.20 | 6.5 |
+| CUDA naive | -- | 1.95702 | 5.11 | 7.9 |
+| CUDA tiled | T=512 | 0.19126 | 52.28 | 80.9 |
+| CUDA optimized | T=256, K=2 | 0.07931 | 126.08 | 195.0 |
+| D3 sequential | -- | 13.99100 | 0.71 | 1.0 |
+| D3 OpenMP wave | 4 threads | 16.12400 | 0.62 | 0.9 |
+| D3 OpenMP tiled | 12 threads | 2.26400 | 4.42 | 6.2 |
+| D3 CUDA wave | -- | 3.17834 | 3.15 | 4.4 |
+| D3 CUDA tiled | T=128 | 0.09945 | 100.55 | 140.7 |

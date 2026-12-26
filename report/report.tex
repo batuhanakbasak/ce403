@@ -14,7 +14,7 @@
 \raggedbottom
 \title{\color{ink}\textbf{Wavefronts at Scale}\\\large CE-403 Term Project\\Parallel Local Sequence Alignment with OpenMP, MPI and CUDA}
 \author{Batuhan Akba\c{s}ak \quad 1006761}
-\date{22 December 2026}
+\date{26 December 2026}
 \begin{document}
 \maketitle
 
@@ -24,13 +24,15 @@ neighbour. For the graded size $N=M=10^5$ the table has $10^{10}$ cells, or 40\,
 stores only borders of already computed regions. All versions print the best score, its first position in
 row-major order, and the sum of all cells modulo $2^{32}$.
 
-\paragraph{Input.} The experiments use student number $k=1006761$ as a provisional project ID. A separately assigned ID has not been confirmed. This gives seed $1006761017$, match $+3$, mismatch $-3$ and gap $-5$. Sequence characters are generated independently from their positions.
+\paragraph{Input.} All experiments use the project ID $k=1006761$. It gives seed $1006761017$, match $+3$, mismatch $-3$ and gap $-5$. Sequence characters are generated independently from their positions.
 
 \paragraph{System.} All measurements used one Windows 11 Pro laptop with an Intel Core i5-12500H (12 cores, 16 logical processors), 16 GB RAM and a GeForce RTX 4060 Laptop GPU. GCC 16.2 compiled CPU code with \texttt{-O3 -march=native} and OpenMP where needed. MPI used Intel MPI 2021.20 with shared memory. NVCC 13.5 targeted \texttt{sm\_89} with \texttt{-O3}.
 
-\paragraph{Experimental design.} The scaling plots and summary table use medians of three executions per setting at $N=M=10{,}000$, except for the explicitly scaled weak-scaling widths. The CPU timers cover the computation. MPI reports the slowest rank through result reduction. CUDA events include reduction and exclude input transfer and final host copies. Thus the GPU speedups measure computation, not application startup.
+\paragraph{Experimental design.} The scaling plots and summary table use medians of five executions per setting at $N=M=100{,}000$ ($10^{10}$ cells). Weak scaling keeps $N$ fixed and sets $M=12{,}500\,P$, so $P=8$ is the full size and $P=12$ has $M=150{,}000$. The CPU timers cover the computation. MPI reports the slowest rank through result reduction. CUDA events include reduction and exclude input transfer and final host copies. Thus the GPU speedups measure computation, not application startup. No thread or rank pinning was used. The sweep ran with no other test, build or profiling job active; background desktop programs were not controlled.
 
-\paragraph{Full-size verification.} Each implementation also ran once at $N=M=100{,}000$. All seven standard and five D3 configurations agreed with their respective sequential result on all four fields. These runs overlapped other tests and are excluded from the scaling medians.
+\paragraph{Disturbed runs.} A first sweep was discarded because other commands ran during it (sequential 36.9~s against 15.7~s on an idle machine). In the second sweep one sequential repetition stalled for 1731~s and the next took 34.9~s. The sequential baseline was therefore measured again alone after the sweep (15.28 to 15.59~s) and replaced those five lines. Both discarded data sets are kept in \texttt{logs/old\_n100000\_run1/} and \texttt{logs/old\_n100000\_run2/}. The sequential baseline was thus measured later than the other versions. Among the remaining settings, the D3 OpenMP wave version has the largest spread (14.8 to 29.4~s over five repetitions at one thread).
+
+\paragraph{Verification.} The measurement script compares the best score, its position and the checksum of every alignment run (390 runs) with the first run of the same problem and stops at any difference; \texttt{scripts/analyze.py} repeats the check. All versions agreed at $N=M=100{,}000$. The four extra weak-scaling widths were checked against the sequential program (\texttt{logs/weak-check.txt}).
 \begin{center}
 \begin{tabular}{lrrrr}\toprule
 Recurrence & Score & $i$ & $j$ & Checksum\\\midrule
@@ -38,7 +40,7 @@ Standard & 89 & 30092 & 1107 & 1830028079\\
 D3 & 4502 & 99991 & 84623 & 831606271\\\bottomrule
 \end{tabular}
 \end{center}
-\paragraph{Correctness tests.} All 1,168 CPU and 1,178 CUDA comparisons passed, including public ID 0 cases and small full-table comparisons. The automated OpenMP cell-wave tests skip the largest public case. The separate MPI suite passed all 96 comparisons with one to four ranks, including more ranks than columns. The raw evidence is in \texttt{logs/}.
+\paragraph{Correctness tests.} Starting from a fresh clone, the shell suite ran 2,346 comparisons of the CPU and CUDA versions (public ID 0 cases and random sizes against a full-table reference), with 0 failures. The MPI suite passed 144 comparisons with 1, 2, 3, 4, 8 and 12 ranks, including more ranks than columns. The automated OpenMP cell-wave tests skip the largest public case. The raw evidence is in \texttt{logs/}.
 \clearpage
 \section{Sequential and OpenMP versions}
 \paragraph{Sequential.} Two row buffers, $O(M)$ memory. This version is the baseline of all speedups. It gives
@@ -72,10 +74,9 @@ its static partition moves as the diagonal grows, so cells migrate between cores
 \item \emph{Load balance.} Near the first and last corner there are fewer independent units than threads. For tiles the
 average parallelism is $196^2/391\approx 98$ tiles. A larger $T$ lowers it, and a smaller $T$ costs more barriers.
 \end{itemize}
-At $10{,}000^2$, the anti-diagonal traversal won at one thread (105 versus 159 ms). At two threads the ordering reversed (322 versus 84 ms). With eight threads the gap reached 1.480 s versus 42 ms. At $T=512$ there are only 39 tile waves instead of 19,999 cell waves. The measurements are consistent with a high barrier cost on this host. They do not isolate scheduling from cache effects.
+Measured medians (seconds, sequential 15.47) for 1, 2, 4, 8 and 12 threads were 9.12, 8.28, 6.93, 10.84 and 15.32 for the anti-diagonal version and 13.56, 8.37, 4.29, 2.63 and 2.07 for the tiled version. The anti-diagonal version is faster at one thread and about equal at two, but gets slower beyond four threads, as expected if the cost of 199,999 barriers grows with the thread count; this was not isolated from cache effects. The one-thread anti-diagonal run is already $1.7\times$ faster than the sequential program, which suggests that independent cells on a diagonal allow vectorization; the generated code was not inspected. The tiled version reaches $7.5\times$ at 12 threads (efficiency 0.62; 0.92 at 2, 0.90 at 4 and 0.73 at 8 threads). The i5-12500H has 4 performance and 8 efficiency cores (manufacturer specification), so thread counts above 8 do not add equal cores; the measurements do not isolate this effect.
 
-At 12 threads the $T=256$ and $T=512$ medians differed by just 1 ms. Their two integer borders occupy 2 and 4 KiB respectively. Both are small, and the timing resolution gives little reason to prefer one over the other. The thread sweep fixes $T=512$ throughout.
-\clearpage
+Tile-size medians at 12 threads were 3.85 (T=64), 2.96 (128), 2.35 (256), 2.07 (512), 2.08 (1024) and 2.40~s (2048). Small tiles pay for more barriers ($T=64$ has 3,125 waves). At $T=2048$ there are only 49 tile rows. $T=512$ and $T=1024$ differ by 14~ms (under 1\%). The thread sweep fixes $T=512$.
 \begingroup
 \setlength{\parskip}{1pt}
 \setlength{\abovedisplayskip}{3pt}
@@ -89,7 +90,7 @@ At 12 threads the $T=256$ and $T=512$ medians differed by just 1 ms. Their two i
 \caption{Left: ping-pong with fitted line. Right: predicted and measured time against block height.}\label{fig:mpi}
 \end{figure}
 $T(n)=\alpha+\beta n$ was fitted with weights $1/T(n)^2$. This weighting reduces the influence of large messages on the latency estimate. The result is $\alpha=\resalphaus\,\mu$s and $\beta=\resbetans$\,ns/B (\resbwGB\,GB/s).
-Both ranks ran on the same system. Doubling the payload from 2 to 4 MiB increased one-way time from 112 to 370 $\mu$s. A single bandwidth coefficient therefore gives only an average slope.
+Both ranks ran on the same system. The timer steps are 0.1~$\mu$s on the round trip, so $\alpha$ is at the resolution of the measurement. Doubling the payload from 2 to 4 MiB increased one-way time from 101 to 311 $\mu$s and from 4 to 8 MiB to 667 $\mu$s. A single bandwidth coefficient therefore gives only an average slope.
 \subsection{Pipeline}
 Rank $r$ generates its $M/P$ columns of $B$, with extra columns assigned to the first ranks. Each block of $h\le B_h$ rows receives a corner and $h$ left-border scores and passes its outgoing corner and right border to the next rank. Empty ranks forward the message.
 
@@ -111,7 +112,7 @@ B_h^*=\sqrt{\frac{N(\alpha+4\beta)}{(P-1)\bigl(\frac{M}{P}t_c+4\beta\bigr)}} .
 The second derivative $2N(\alpha+4\beta)/B_h^3$ is positive, so this is a minimum. For $P=1$ there is no message and no fill.
 
 With the fitted constants and $P=\resPBh$: $B_h^*=\resBhopt$ and $T(B_h^*)=\resTBhopt$\,s. The best measured value is $B_h=\resBhbest$.
-The smallest tested height, 16, took 52.0 ms. Heights through 256 stayed within 5 ms of this value. At height 4096 only three block rows remain, so four ranks can never all process different rows at once. The model smooths over the partially filled last block and assumes identical computation rates.
+Measured medians (seconds) were 3.02 ($B_h=16$), 3.15 (32), 3.20 (64), 3.29 (128), 3.20 (256), 3.21 (512), 3.34 (1024), 3.50 (2048) and 3.87 (4096). The predicted optimum (\resBhopt) is near the measured one (\resBhbest), but the model is wrong in level: it predicts \resTBhopt\,s while the best measurement is 3.02\,s, $1.6\times$ longer. Between 16 and 512 the measured curve varies by 9\%. At 4096 only 25 block rows remain for eight ranks. The model assumes that every rank computes at the sequential rate $t_c$; eight concurrent ranks need 3.07\,s at $B_h=256$ against $15.47/8=1.93$\,s for perfect division. The measurements do not show why.
 \clearpage
 \endgroup
 \subsection{Scaling}
@@ -127,33 +128,20 @@ $P$ & strong $T$ (s) & speedup & efficiency & weak $T$ (s) & efficiency\\\midrul
 \bottomrule\end{tabular}
 \caption{MPI scaling. Strong speedup is relative to the sequential program, weak efficiency to $P=1$.}
 \end{table}
-For $B_h=256$ the four-rank pipeline has 40 block rows and three fill stages. Fill alone suggests $40/43=0.93$ efficiency. The observed strong efficiency was 0.82. Communication, load imbalance and reductions can account for additional cost. Four ranks fit within the 12 physical cores, although core placement was not recorded.
+For $B_h=256$ the 12-rank pipeline has 391 block rows and 11 fill stages. Fill alone suggests $391/402=0.97$ efficiency. The observed strong efficiency was 0.54 (speedup $6.5\times$). Efficiency was 0.95 at one rank, 0.93 at two, 0.85 at four and 0.63 at eight, so the loss grows with the rank count and is not explained by fill or by message cost ($\alpha$ and $\beta$ are small). With one rank the pipeline code is 6\% slower than the sequential program (16.36 against 15.47~s). The same remark about the 4 performance and 8 efficiency cores applies; no core placement was recorded.
 
-Weak scaling kept 2,500 columns per rank. The two-rank median was 4.9 ms faster than one rank. This gives an efficiency above one. With three repetitions and no fixed CPU affinity, this small difference is insufficient to establish a repeatable superlinear effect. At four ranks the median was 51.0 ms versus 48.6 ms on one rank.
+Weak scaling kept 12,500 columns per rank. The time was 2.05~s at one rank, 2.03 at two, 2.13 at four, 3.08 at eight and 3.75 at twelve. Perfect weak scaling would keep it constant. The efficiency curve repeats the strong-scaling pattern.
 
-\paragraph{Memory.} Peak Windows working set at $10{,}000^2$ was \resmemory{} (including runtime pages). The OpenMP runs used 12 threads. A full table at this size would require about 381 MiB. The sequential score buffers alone require $8(M+1)$ bytes. MPI stores a row of local width, a message of $B_h+1$ integers and its input sequences on each rank. The working-set measurements do not include MPI or device allocations.
+\paragraph{Memory.} Peak Windows working set at $N=M=10^5$ (MiB, including runtime pages; for MPI each rank was measured separately, for CUDA the device column counts bytes passed to \texttt{cudaMalloc} and excludes the CUDA context):
+\begin{center}\small\begin{tabular}{lr}\toprule Version & Peak (MiB)\\\midrule
+\resmemtable
+\bottomrule\end{tabular}\end{center}
+A full table at this size would require 37.3 GiB. The sequential score buffers alone require $8(M+1)$ bytes.
 
-\subsection{Full-size run times}
-These individual timings document the verification run on $10^{10}$ cells. Concurrent tests affected the available CPU and GPU resources. Use the repeated experiments in the summary for comparisons.
-\begin{center}
-\begin{tabular}{lrr}
-\toprule
-Configuration & Standard (s) & D3 (s)\\\midrule
-Sequential & 20.890 & 58.300\\
-OpenMP wave, 8 threads & 23.192 & 75.655\\
-OpenMP tiled, 8 threads, $T=512$ & 4.928 & 10.363\\
-MPI, 4 ranks, $B_h=256$ & 8.116 & ---\\
-CUDA cell wave & 2.425 & 4.228\\
-CUDA square tiles, $T=128$ & 0.233 & ---\\
-CUDA rectangular tiles, $T=128$, $K=4$ & 0.091 & 0.121\\
-\bottomrule
-\end{tabular}
-\end{center}
 \clearpage
 \section{CUDA versions}
 \paragraph{Naive.} One launch per anti-diagonal and one thread per cell, with three diagonals in global memory. For $N=M=10^5$
-this is $199{,}999$ launches of 50{,}000 cells on average. At a few microseconds per launch, the launches alone take a large part of a
-second, and each cell also needs several global memory accesses. The full-size naive run took 2.425 seconds, or $12.12\,\mu$s per diagonal including computation and reduction amortized over the launches.
+this is $199{,}999$ launches of 50{,}000 cells on average, and each cell needs several global memory accesses. The naive run took 1.957 seconds, or $9.79\,\mu$s per diagonal including launch, computation and the reduction.
 \paragraph{Tiled.} One block computes one $T\times T$ tile and one launch covers one tile-diagonal. Thread $t$ handles row $t$ and in
 step $s$ computes column $s-t$. The last three cell diagonals are in shared memory and \texttt{\_\_syncthreads()} separates the steps. The borders are read
 before the first barrier, because the same arrays are overwritten with the outgoing borders later. For $T=128$ there are $782+782-1=1563$ launches.
@@ -171,7 +159,7 @@ $(\text{score}\ll 32)\mid(2^{32}-1-i)$, whose maximum is the best score with the
 
 \begin{figure}[!ht]\centering\plot[.6\linewidth]{cuda}\caption{CUDA throughput of the naive, tiled and optimized kernels against the tile height.}\end{figure}
 
-\paragraph{Tile width.} At $T=256$, changing the square kernel to the optimized implementation cut the median from 8.335 to 4.582 ms at the same shape. Increasing $K$ to 8 raised it to 9.534 ms. Wider tiles keep individual threads active longer but leave fewer independent blocks. For this problem, the number of tile columns falls from 40 to 5. The fastest setting was $T=256$, $K=1$.
+\paragraph{Results.} The square tiled kernel took 191~ms at $T=512$ and 193~ms at $T=256$. At $T=256$ the optimized kernel took 87.9~ms for $K=1$, 79.3~ms for $K=2$, 82.9~ms for $K=4$ and 98.4~ms for $K=8$. The number of tile columns falls from 391 at $K=1$ to 49 at $K=8$, so wider tiles keep threads active longer but leave fewer independent blocks. The fastest setting was $T=256$, $K=2$ (79.3~ms); $T=128$ with $K=4$ (80.6~ms) and $K=2$ (81.3~ms) are within 3\%. This is $24.7\times$ faster than the naive kernel and $2.4\times$ faster than the best square tiles. Appendix~A gives the profile of the fastest setting.
 \clearpage
 \section{Extension D3: skewed dependency}
 With the extra term $H[i-1][j+1]+\text{gap}$, cell $(i,j)$ depends on $(i-1,j+1)$, which has the same $i+j$. Cells of one anti-diagonal are no longer
@@ -187,7 +175,7 @@ positive, so rectangular tiles in $(i,c)$ are legal and the tile wavefront works
 parallelogram are skipped. The CUDA kernel uses the same shear: the value received from the thread above is the up-right neighbour, and shifting it through two registers
 gives the upper and the diagonal neighbour.
 
-\paragraph{Results.} The D3 sequential, OpenMP and CUDA implementations agreed on score, coordinates and checksum. At 12 threads, tiling reduced the median from 2.588 s to 55 ms. The CUDA wave version needed 253 ms, while the fastest tiled version needed about 7.25 ms. Tiling replaces most global wave synchronizations with local work. D3 speedups use the D3 sequential baseline.
+\paragraph{Results.} The D3 sequential, OpenMP and CUDA implementations agreed on score, coordinates and checksum. The sequential baseline took 13.99~s. The OpenMP wave version was slower than sequential at every thread count (26.21, 22.91, 16.12, 18.11 and 23.80~s for 1, 2, 4, 8 and 12 threads; its $2N+M-2=299{,}998$ waves each need a barrier), and its repetitions varied by up to a factor of two. The OpenMP tiled version took 13.96, 8.67, 4.32, 2.71 and 2.26~s, a $6.2\times$ speedup at 12 threads. The CUDA wave version needed 3.18~s ($4.4\times$), and the CUDA tiled version 99.5~ms at $T=128$ ($140.7\times$); $T=32$, 64 and 256 took 128.9, 106.7 and 104.7~ms. Tiling replaces most global wave synchronizations with local work. D3 speedups use the D3 sequential baseline.
 \section{Summary}
 \begin{table}[!ht]\centering\small
 \begin{tabular}{llrrr}\toprule
@@ -196,20 +184,29 @@ Version & Setting & Time (s) & GCUPS & Speedup\\\midrule
 \bottomrule\end{tabular}
 \caption{Best median per implementation in the scaling sweeps. OpenMP tiles use $T=512$.}\label{tab:sum}
 \end{table}
-The optimized CUDA implementation achieved 21.82 billion cell updates per second, a $37.8\times$ speedup over the standard sequential baseline. The best OpenMP tiled configuration in the fixed-$T$ sweep reached $4.6\times$, and the MPI pipeline reached $3.3\times$. The next experiment would vary tile widths between $T$ and $2T$ while recording active blocks per wave. The D3 CPU sweep overlapped a separate profiling invocation, so small differences between thread settings deserve a repeat on an idle machine.
+Each time is the median of five runs. The optimized CUDA implementation achieved 126.1 billion cell updates per second, a $195\times$ speedup over the standard sequential baseline. The best OpenMP tiled configuration reached $7.5\times$ and the MPI pipeline $6.5\times$ (12 ranks). In D3 the CUDA tiled version reached $140.7\times$ and the OpenMP tiled version $6.2\times$. The CPU speedups fall below the thread and rank counts, most clearly for MPI above four ranks. The hybrid core layout is one possible cause, but the measurements did not isolate it. The next experiment would pin ranks and threads to the performance cores and repeat the sweeps.
 \clearpage
 \appendix
 \section{GPU profiling}
-\begin{center}\plot[.49\linewidth]{fast}\hfill\plot[.49\linewidth]{profile}\end{center}
-The left plot shows the fastest configuration ($T=256$, $K=1$). Its 79 wavefront launches and one reduction occupied 3.817 ms of a 3.955 ms interval. Gaps took 3.49\%. The peak grid width was 40 blocks. The source files are \texttt{logs/fast.nsys-rep} and \texttt{logs/fast.csv}.
+\begin{center}\plot[.75\linewidth]{fast}\end{center}
+\paragraph{Nsight Systems.} The trace is of the fastest setting ($N=M=10^5$, $T=256$, $K=2$). It has 586 wavefront launches and one reduction. Kernels occupied 95.44~ms of the 96.37~ms interval; gaps between kernels took 0.96\%. Launch gaps are therefore not what limits this version. The grid width rises from 1 to 196 blocks and falls back; 196 launches have the full width of 196 blocks. Nsight Compute reports 6 resident blocks per SM and 1.36 waves for a 196-block launch, which implies 24 SMs and room for 144 resident blocks. 286 of the 586 launches have fewer than 144 blocks and cannot fill the GPU in one wave. Sources: \texttt{logs/fast.nsys-rep}, \texttt{logs/fast.csv}.
 
-\paragraph{Wider tiles (right).}
-Nsight Systems captured $N=M=10{,}000$, $T=128$, $K=4$. The grid has 79 tile rows and 20 tile columns, giving 98 wavefront launches followed by one reduction. Within the 5.398 ms interval from the first kernel start to the last kernel end, kernels occupied 5.199 ms. Gaps accounted for 0.199 ms (3.68\%). This is a separate instrumented run. The trace and exported durations are in \texttt{logs/trace.nsys-rep} and \texttt{logs/trace.csv}.
+\paragraph{Nsight Compute.} One launch of the widest wavefront (196 blocks, 256 threads, 40 registers per thread, 4.61~KiB shared memory) and one narrow launch (20 blocks) were profiled (\texttt{logs/ncu.txt}). Durations differ slightly from Nsight Systems (229.0 against 226.0~$\mu$s, and 71.9 against 69.9~$\mu$s) because the profilers differ in clock control and replay.
+\begin{center}\small\begin{tabular}{lrr}\toprule
+Metric & 196 blocks & 20 blocks\\\midrule
+Duration ($\mu$s) & 229.0 & 71.9\\
+Theoretical / achieved occupancy (\%) & 100 / 78.1 & 100 / 16.7\\
+Compute (SM) throughput (\%) & 62.2 & 20.3\\
+L1/TEX throughput (\%) & 67.8 & 24.8\\
+L2 throughput (\%) & 0.79 & 0.29\\
+DRAM throughput (\%) & 2.94 & 0.96\\\bottomrule
+\end{tabular}\end{center}
+For the wide launch, issue slots were busy 60.0\% of the time and no warp was eligible in 34.4\% of cycles. A warp needed 14.3 cycles per issued instruction. The stall reasons, in cycles per issued instruction, were: barrier 5.51, wait 2.12, not selected 1.91, short scoreboard 1.46, math pipe throttle 1.15, selected 1.00, branch resolving 0.56, long scoreboard 0.24, MIO throttle 0.17, no instruction 0.13.
 
-At most 20 blocks can run concurrently on a single tile diagonal for this setting. The narrow grid limits available parallelism. The timing gaps alone leave little room for improvement even if eliminated. Nsight Compute returned \texttt{ERR\_NVGPUCTRPERM}. The trace cannot establish achieved occupancy, bandwidth utilization or warp stall causes.
+\paragraph{What limits the kernel.} DRAM and L2 are almost idle, so the kernel is not limited by memory bandwidth, and Nsight Systems shows no launch-gap problem. No resource is saturated (SM throughput 62\%, issue slots 60\%). The largest single stall is the barrier, 5.51 of 14.3 cycles (39\%), which fits the \texttt{\_\_syncthreads()} that separates the $T+W-1$ steps of each tile. Achieved occupancy is 78\% of the theoretical 100\%, and the 196-block launch needs 1.36 waves, so the second wave is only partly filled. Narrow launches use the GPU poorly: 16.7\% achieved occupancy at 20 blocks. Nsight Compute estimated a 7.3\% load imbalance between SMs. Together this points to barrier synchronization inside the tile and the partly filled waves at the start and end of the wavefront, not to memory or launch overhead. The profile does not show how much a different barrier scheme would gain. Only two launches were profiled; other settings were not.
 
 \section{AI usage and verification}
-The original project draft credits Claude with initial code for Parts A--D, scripts, and report text including the pipeline model. OpenAI Codex adapted the build and measurements to Windows, ran the tests and profiling, added validation checks, and revised the analysis and report.
+The original project draft credits Claude with initial code for Parts A--D, scripts, and report text including the pipeline model. OpenAI Codex adapted the build and measurements to Windows, ran the tests and profiling, added validation checks, and revised the analysis and report. For the final version Claude Code (model Claude Sonnet 5.5) re-ran the tests and all measurements at $N=M=100{,}000$ with five repetitions, added the memory instrumentation, ran the Nsight profiles and revised this report from the new logs.
 
 \paragraph{A corrected error.} Codex initially started the test script while CUDA compilation was in progress. Once the naive binary appeared, the script attempted to run the optimized binary before it existed. The failure log showed a missing executable. After a mid-run script edit interrupted the combined test summary, separate CPU and GPU checks were run from the completed build. The test harness now checks process exit status as well as output. The analysis script also rejects mismatched answers before writing report tables.
 
