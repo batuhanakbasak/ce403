@@ -1,0 +1,3 @@
+exp=memory version=seq kB=5280
+exp=memory version=omp_diag kB=5576
+exp=memory version=omp_tiled kB=5604

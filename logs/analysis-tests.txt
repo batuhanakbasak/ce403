@@ -1,0 +1,6 @@
+No alignment measurements found. Existing results preserved.
+Failed run in C:\Users\batuh\AppData\Local\Temp\tmp7fazjxh0\input.log: exp=seq FAILED
+Inconsistent results. Existing report preserved.
+Separate logs by ID and problem size before comparing times.
+Nonpositive timing. Increase the problem size or timer precision.
+5 rejection checks passed

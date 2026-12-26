@@ -1,0 +1,12 @@
+exp=seq id=1006761 N=100000 M=100000  rep=1 best=89 i=30092 j=1107 checksum=1830028079 time=20.890000
+exp=omp_diag id=1006761 N=100000 M=100000 threads=8 rep=1 best=89 i=30092 j=1107 checksum=1830028079 time=23.192000
+exp=omp_tiled id=1006761 N=100000 M=100000 T=512 threads=8 rep=1 best=89 i=30092 j=1107 checksum=1830028079 time=4.928000
+exp=mpi_strong id=1006761 N=100000 M=100000 Bh=256 P=4 rep=1 best=89 i=30092 j=1107 checksum=1830028079 time=8.115781
+exp=cuda_naive id=1006761 N=100000 M=100000  rep=1 best=89 i=30092 j=1107 checksum=1830028079 time=2.424693
+exp=cuda_tiled id=1006761 N=100000 M=100000 T=128 K=1 rep=1 best=89 i=30092 j=1107 checksum=1830028079 time=0.232991
+exp=cuda_opt id=1006761 N=100000 M=100000 T=128 K=4 rep=1 best=89 i=30092 j=1107 checksum=1830028079 time=0.090822
+exp=d3_seq id=1006761 N=100000 M=100000  rep=1 best=4502 i=99991 j=84623 checksum=831606271 time=58.300000
+exp=d3_omp_wave id=1006761 N=100000 M=100000 threads=8 rep=1 best=4502 i=99991 j=84623 checksum=831606271 time=75.655000
+exp=d3_omp_tiled id=1006761 N=100000 M=100000 T=512 threads=8 rep=1 best=4502 i=99991 j=84623 checksum=831606271 time=10.363000
+exp=d3_cuda_wave id=1006761 N=100000 M=100000  rep=1 best=4502 i=99991 j=84623 checksum=831606271 time=4.228073
+exp=d3_cuda_tiled id=1006761 N=100000 M=100000 T=128 K=4 rep=1 best=4502 i=99991 j=84623 checksum=831606271 time=0.121313

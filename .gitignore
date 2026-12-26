@@ -1,0 +1,16 @@
+bin/
+*.aux
+*.out
+report/*.log
+__pycache__/
+*.exe
+*.obj
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.sqlite
+SAVUNMA_NOTLARI.md
+# local copies of earlier deliverables
+CE403_Batuhan_Akbasak_1006761/
+*.zip

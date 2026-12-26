@@ -1,0 +1,297 @@
+exp=seq id=1006761 N=10000 M=10000  rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.178000
+exp=seq id=1006761 N=10000 M=10000  rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.173000
+exp=seq id=1006761 N=10000 M=10000  rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.167000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=64 threads=12 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.054000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=64 threads=12 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.057000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=64 threads=12 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.056000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=128 threads=12 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.041000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=128 threads=12 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.043000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=128 threads=12 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.044000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=256 threads=12 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.035000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=256 threads=12 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.035000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=256 threads=12 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.034000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=512 threads=12 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.036000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=512 threads=12 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.035000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=512 threads=12 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.038000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=1024 threads=12 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.045000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=1024 threads=12 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.046000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=1024 threads=12 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.044000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=2048 threads=12 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.071000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=2048 threads=12 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.073000
+exp=omp_tilesize id=1006761 N=10000 M=10000 T=2048 threads=12 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.091000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.105000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.101000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.129000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.149000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.171000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.159000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=2 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.322000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=2 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.284000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=2 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.326000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=2 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.089000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=2 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.078000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=2 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.084000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.559000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.712000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.754000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.069000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.069000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.065000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=8 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=1.480000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=8 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=1.484000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=8 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=1.176000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=8 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.044000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=8 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.041000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=8 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.042000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=12 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=1.458000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=12 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=1.739000
+exp=omp_diag id=1006761 N=10000 M=10000 threads=12 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=1.852000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=12 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.038000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=12 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.037000
+exp=omp_tiled id=1006761 N=10000 M=10000 T=512 threads=12 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.038000
+exp=pingpong rep=1 n=1 time=1.999999313e-07
+exp=pingpong rep=1 n=2 time=1.500000053e-07
+exp=pingpong rep=1 n=4 time=1.500000053e-07
+exp=pingpong rep=1 n=8 time=1.500000053e-07
+exp=pingpong rep=1 n=16 time=1.999999313e-07
+exp=pingpong rep=1 n=32 time=2.000001587e-07
+exp=pingpong rep=1 n=64 time=2.499998573e-07
+exp=pingpong rep=1 n=128 time=2.499998573e-07
+exp=pingpong rep=1 n=256 time=2.500000846e-07
+exp=pingpong rep=1 n=512 time=3.000000106e-07
+exp=pingpong rep=1 n=1024 time=3.000000106e-07
+exp=pingpong rep=1 n=2048 time=6.499999472e-07
+exp=pingpong rep=1 n=4096 time=7.499997992e-07
+exp=pingpong rep=1 n=8192 time=1.650000058e-06
+exp=pingpong rep=1 n=16384 time=2.449999783e-06
+exp=pingpong rep=1 n=32768 time=2.949999953e-06
+exp=pingpong rep=1 n=65536 time=4.600000011e-06
+exp=pingpong rep=1 n=131072 time=7.650000043e-06
+exp=pingpong rep=1 n=262144 time=1.119999979e-05
+exp=pingpong rep=1 n=524288 time=2.264999989e-05
+exp=pingpong rep=1 n=1048576 time=5.284999997e-05
+exp=pingpong rep=1 n=2097152 time=1.122000001e-04
+exp=pingpong rep=1 n=4194304 time=3.885500000e-04
+exp=pingpong rep=1 n=8388608 time=8.023500000e-04
+exp=pingpong rep=1 n=16777216 time=1.936350000e-03
+exp=pingpong rep=2 n=1 time=1.999999313e-07
+exp=pingpong rep=2 n=2 time=1.999999313e-07
+exp=pingpong rep=2 n=4 time=1.999999313e-07
+exp=pingpong rep=2 n=8 time=1.999999313e-07
+exp=pingpong rep=2 n=16 time=1.500000053e-07
+exp=pingpong rep=2 n=32 time=1.500000053e-07
+exp=pingpong rep=2 n=64 time=1.999999313e-07
+exp=pingpong rep=2 n=128 time=1.999999313e-07
+exp=pingpong rep=2 n=256 time=1.999999313e-07
+exp=pingpong rep=2 n=512 time=2.500000846e-07
+exp=pingpong rep=2 n=1024 time=3.000000106e-07
+exp=pingpong rep=2 n=2048 time=4.499997885e-07
+exp=pingpong rep=2 n=4096 time=6.499999472e-07
+exp=pingpong rep=2 n=8192 time=1.050000037e-06
+exp=pingpong rep=2 n=16384 time=1.800000064e-06
+exp=pingpong rep=2 n=32768 time=2.950000180e-06
+exp=pingpong rep=2 n=65536 time=4.699999863e-06
+exp=pingpong rep=2 n=131072 time=7.650000043e-06
+exp=pingpong rep=2 n=262144 time=1.180000004e-05
+exp=pingpong rep=2 n=524288 time=2.119999999e-05
+exp=pingpong rep=2 n=1048576 time=5.335000014e-05
+exp=pingpong rep=2 n=2097152 time=1.086499999e-04
+exp=pingpong rep=2 n=4194304 time=3.656000001e-04
+exp=pingpong rep=2 n=8388608 time=7.189500000e-04
+exp=pingpong rep=2 n=16777216 time=1.722450000e-03
+exp=pingpong rep=3 n=1 time=2.000001587e-07
+exp=pingpong rep=3 n=2 time=1.999999313e-07
+exp=pingpong rep=3 n=4 time=1.999999313e-07
+exp=pingpong rep=3 n=8 time=1.999999313e-07
+exp=pingpong rep=3 n=16 time=1.500000053e-07
+exp=pingpong rep=3 n=32 time=1.500000053e-07
+exp=pingpong rep=3 n=64 time=1.999999313e-07
+exp=pingpong rep=3 n=128 time=1.999999313e-07
+exp=pingpong rep=3 n=256 time=1.999999313e-07
+exp=pingpong rep=3 n=512 time=3.000000106e-07
+exp=pingpong rep=3 n=1024 time=3.499999366e-07
+exp=pingpong rep=3 n=2048 time=4.500000159e-07
+exp=pingpong rep=3 n=4096 time=6.499999472e-07
+exp=pingpong rep=3 n=8192 time=1.099999963e-06
+exp=pingpong rep=3 n=16384 time=1.849999990e-06
+exp=pingpong rep=3 n=32768 time=3.000000106e-06
+exp=pingpong rep=3 n=65536 time=4.700000090e-06
+exp=pingpong rep=3 n=131072 time=7.749999895e-06
+exp=pingpong rep=3 n=262144 time=1.165000003e-05
+exp=pingpong rep=3 n=524288 time=2.030000019e-05
+exp=pingpong rep=3 n=1048576 time=5.215000010e-05
+exp=pingpong rep=3 n=2097152 time=1.142500000e-04
+exp=pingpong rep=3 n=4194304 time=3.696500000e-04
+exp=pingpong rep=3 n=8388608 time=7.404500000e-04
+exp=pingpong rep=3 n=16777216 time=1.665250000e-03
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=16 P=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.057401
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=16 P=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.052007
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=16 P=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.045840
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=32 P=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.053862
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=32 P=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.060453
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=32 P=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.055208
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=64 P=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.056770
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=64 P=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.057175
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=64 P=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.046443
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=128 P=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.057037
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=128 P=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.050731
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=128 P=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.054179
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=256 P=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.056019
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=256 P=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.053896
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=256 P=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.053836
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=512 P=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.063230
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=512 P=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.061813
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=512 P=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.067135
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=1024 P=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.073128
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=1024 P=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.069053
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=1024 P=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.071255
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=2048 P=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.081336
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=2048 P=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.083049
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=2048 P=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.076089
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=4096 P=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.109763
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=4096 P=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.104972
+exp=mpi_bh id=1006761 N=10000 M=10000 Bh=4096 P=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.104862
+exp=mpi_strong id=1006761 N=10000 M=10000 Bh=256 P=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.187392
+exp=mpi_strong id=1006761 N=10000 M=10000 Bh=256 P=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.170695
+exp=mpi_strong id=1006761 N=10000 M=10000 Bh=256 P=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.166464
+exp=mpi_weak id=1006761 N=10000 M=2500 Bh=256 P=1 rep=1 best=79 i=1119 j=2444 checksum=89734843 time=0.044287
+exp=mpi_weak id=1006761 N=10000 M=2500 Bh=256 P=1 rep=2 best=79 i=1119 j=2444 checksum=89734843 time=0.048585
+exp=mpi_weak id=1006761 N=10000 M=2500 Bh=256 P=1 rep=3 best=79 i=1119 j=2444 checksum=89734843 time=0.055014
+exp=mpi_strong id=1006761 N=10000 M=10000 Bh=256 P=2 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.098456
+exp=mpi_strong id=1006761 N=10000 M=10000 Bh=256 P=2 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.087021
+exp=mpi_strong id=1006761 N=10000 M=10000 Bh=256 P=2 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.087874
+exp=mpi_weak id=1006761 N=10000 M=5000 Bh=256 P=2 rep=1 best=79 i=1119 j=2444 checksum=179254575 time=0.044728
+exp=mpi_weak id=1006761 N=10000 M=5000 Bh=256 P=2 rep=2 best=79 i=1119 j=2444 checksum=179254575 time=0.043731
+exp=mpi_weak id=1006761 N=10000 M=5000 Bh=256 P=2 rep=3 best=79 i=1119 j=2444 checksum=179254575 time=0.043312
+exp=mpi_strong id=1006761 N=10000 M=10000 Bh=256 P=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.052681
+exp=mpi_strong id=1006761 N=10000 M=10000 Bh=256 P=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.050944
+exp=mpi_strong id=1006761 N=10000 M=10000 Bh=256 P=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.053755
+exp=mpi_weak id=1006761 N=10000 M=10000 Bh=256 P=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.049066
+exp=mpi_weak id=1006761 N=10000 M=10000 Bh=256 P=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.050957
+exp=mpi_weak id=1006761 N=10000 M=10000 Bh=256 P=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.058279
+exp=cuda_naive id=1006761 N=10000 M=10000  rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.156589
+exp=cuda_naive id=1006761 N=10000 M=10000  rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.159332
+exp=cuda_naive id=1006761 N=10000 M=10000  rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.149455
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=32 K=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.010872
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=32 K=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.010906
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=32 K=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.011165
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.007024
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.006672
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.007779
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=2 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.007535
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=2 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.007660
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=2 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.007003
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.010410
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.009042
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.007611
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=8 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.009660
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=8 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.009591
+exp=cuda_opt id=1006761 N=10000 M=10000 T=32 K=8 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.009747
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=64 K=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.009085
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=64 K=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.009142
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=64 K=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.009099
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.005906
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.006111
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.006032
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=2 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.005232
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=2 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.006263
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=2 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.005328
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.006703
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.006230
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.006457
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=8 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.009384
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=8 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.009077
+exp=cuda_opt id=1006761 N=10000 M=10000 T=64 K=8 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.009079
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=128 K=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.008354
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=128 K=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.008411
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=128 K=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.008279
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.005034
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.004707
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.004541
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=2 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.004769
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=2 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.004785
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=2 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.004845
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.006205
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.006042
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.005947
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=8 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.008925
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=8 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.008983
+exp=cuda_opt id=1006761 N=10000 M=10000 T=128 K=8 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.009032
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=256 K=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.008335
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=256 K=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.008334
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=256 K=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.008351
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.004582
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.004630
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.004570
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=2 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.004839
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=2 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.004826
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=2 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.004719
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.006403
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.006435
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.006225
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=8 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.009534
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=8 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.009542
+exp=cuda_opt id=1006761 N=10000 M=10000 T=256 K=8 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.009515
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=512 K=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.008603
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=512 K=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.008667
+exp=cuda_tiled id=1006761 N=10000 M=10000 T=512 K=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.008704
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=1 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.004674
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=1 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.004709
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=1 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.004891
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=2 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.005207
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=2 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.005523
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=2 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.005224
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=4 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.006996
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=4 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.007037
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=4 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.007033
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=8 rep=1 best=79 i=1119 j=2444 checksum=357920253 time=0.011117
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=8 rep=2 best=79 i=1119 j=2444 checksum=357920253 time=0.011151
+exp=cuda_opt id=1006761 N=10000 M=10000 T=512 K=8 rep=3 best=79 i=1119 j=2444 checksum=357920253 time=0.011417
+exp=d3_seq id=1006761 N=10000 M=10000  rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.155000
+exp=d3_seq id=1006761 N=10000 M=10000  rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.152000
+exp=d3_seq id=1006761 N=10000 M=10000  rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.165000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=1 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.125000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=1 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.130000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=1 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.127000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=1 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.161000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=1 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.154000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=1 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.185000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=2 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.408000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=2 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.461000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=2 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.468000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=2 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.092000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=2 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.086000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=2 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.087000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=4 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.784000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=4 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.791000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=4 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.783000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=4 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.060000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=4 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.070000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=4 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.057000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=8 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=1.607000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=8 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=2.178000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=8 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=3.198000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=8 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.078000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=8 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.080000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=8 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.077000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=12 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=3.115000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=12 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=2.588000
+exp=d3_omp_wave id=1006761 N=10000 M=10000 threads=12 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=2.426000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=12 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.052000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=12 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.055000
+exp=d3_omp_tiled id=1006761 N=10000 M=10000 T=512 threads=12 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.057000
+exp=d3_cuda_wave id=1006761 N=10000 M=10000  rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.255375
+exp=d3_cuda_wave id=1006761 N=10000 M=10000  rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.253026
+exp=d3_cuda_wave id=1006761 N=10000 M=10000  rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.234033
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=32 K=4 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.008837
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=32 K=4 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.008087
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=32 K=4 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.011384
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=64 K=4 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.008281
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=64 K=4 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.007561
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=64 K=4 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.007657
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=128 K=4 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.007344
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=128 K=4 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.007254
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=128 K=4 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.007214
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=256 K=4 rep=1 best=605 i=9861 j=8099 checksum=3588385315 time=0.007933
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=256 K=4 rep=2 best=605 i=9861 j=8099 checksum=3588385315 time=0.007779
+exp=d3_cuda_tiled id=1006761 N=10000 M=10000 T=256 K=4 rep=3 best=605 i=9861 j=8099 checksum=3588385315 time=0.007822

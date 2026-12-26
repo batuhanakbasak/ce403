@@ -1,0 +1,4 @@
+==PROF== Connected to process 10808 (C:\Users\batuh\Downloads\ce403_project\ce403\bin\cuda_opt.exe)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+best=79 i=1119 j=2444 checksum=357920253 time=0.053628
+==PROF== Disconnected from process 10808
