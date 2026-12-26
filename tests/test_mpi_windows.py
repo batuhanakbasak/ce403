@@ -8,8 +8,8 @@ def result(*args):
 count = 0
 for n,m,k in cases:
     ref = result('bin/seq.exe' if n==20000 else 'bin/brute.exe',n,m,k)
-    for p in (1,2,3,4):
-        b = 256 if n==20000 else [1,5,37,512][p-1]
+    for p in (1,2,3,4,8,12):
+        b = 256 if n==20000 else [1,5,37,512,7,64][(1,2,3,4,8,12).index(p)]
         got = result('mpiexec','-n',p,'bin/impi/mpi_sw.exe',n,m,k,b)
         if got!=ref: raise RuntimeError((n,m,k,p,b,got,ref))
         count+=1

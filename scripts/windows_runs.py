@@ -6,6 +6,7 @@ k, n, reps = map(int,sys.argv[1:4])
 full = '--verify' in sys.argv
 log = Path('logs') / ('full-size.txt' if full else 'windows.log')
 answers = {}
+WEAK_COLS = 12500   # weak scaling: columns per rank, so M = 12500*P (100000 at P = 8)
 def run(exp, exe, *args, threads=1, ranks=None, m=n, **settings):
     cmd = [str(Path('bin', 'impi' if ranks else '', exe+'.exe')),n,m,k,*args]
     if ranks:
@@ -35,11 +36,11 @@ with log.open('w') as f:
             for line in subprocess.check_output(['mpiexec','-n','2',str(Path('bin/impi/mpi_pingpong.exe'))],text=True).splitlines():
                 print(f'exp=pingpong rep={r} {line}',file=f)
         for b in [16,32,64,128,256,512,1024,2048,4096]:
-            run('mpi_bh','mpi_sw',b,ranks=4,Bh=b)
-    for p in ([4] if full else [1,2,4]):
+            run('mpi_bh','mpi_sw',b,ranks=8,Bh=b)
+    for p in ([8] if full else [1,2,4,8,12]):
         run('mpi_strong','mpi_sw',256,ranks=p,Bh=256)
         if not full:
-            run('mpi_weak','mpi_sw',256,ranks=p,Bh=256,m=n*p//4)
+            run('mpi_weak','mpi_sw',256,ranks=p,Bh=256,m=WEAK_COLS*p)
     run('cuda_naive','cuda_naive')
     for t in ([128] if full else [32,64,128,256,512]):
         run('cuda_tiled','cuda_tiled',t,T=t,K=1)
