@@ -30,5 +30,9 @@ if (!$SkipProfile) {
     Step 'Nsight Compute' { & $ncu --kernel-name opt_kernel --launch-skip 292 --launch-count 1 --set full bin\cuda_opt.exe $N $N $Id 256 2 *> logs/ncu.txt; if (Select-String -Path logs/ncu.txt -Pattern 'ERR_NVGPUCTRPERM') {throw 'GPU counters not permitted'}; $global:LASTEXITCODE = 0 }
 }
 Step 'plots and tables' { python scripts/analyze.py }
-Step 'report' { Push-Location report; ..\bin\tectonic.exe report.tex; Pop-Location }
+Step 'report' {
+    $tex = Get-Command tectonic -ErrorAction SilentlyContinue
+    $exe = if ($tex) { $tex.Source } elseif (Test-Path bin\tectonic.exe) { (Resolve-Path bin\tectonic.exe).Path } else { throw 'tectonic not found: install it or put tectonic.exe in bin\' }
+    Push-Location report; & $exe report.tex; Pop-Location
+}
 Write-Host 'done: report/report.pdf'
