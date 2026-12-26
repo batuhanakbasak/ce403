@@ -35,13 +35,13 @@ with Path('logs/memory.log').open('w') as f:
         log(name, kb)
     # MPI: every rank reports its own peak; the launcher process is not counted
     P = 8
-    _, err = run(['mpiexec', '-n', str(P), 'bin/impi/mpi_sw.exe', n, m, k, '256'], CE403_MEM='1')
+    _, err = run(['mpiexec', '-n', str(P), str(Path('bin/impi/mpi_sw.exe')), n, m, k, '256'], CE403_MEM='1')
     peaks = [int(x) for x in re.findall(r'peak_kB=(\d+)', err)]
     if len(peaks) != P:
         raise RuntimeError(err)
     log(f'mpi_sw_largest_rank_of_{P}', max(peaks))
     log(f'mpi_sw_all_{P}_ranks', sum(peaks))
     # CUDA: host working set plus the device bytes allocated through cudaMalloc
-    kb, err = run(['bin/cuda_opt.exe', n, m, k, '128', '4'], CE403_GPU_MEM='1')
+    kb, err = run([str(Path('bin/cuda_opt.exe')), n, m, k, '128', '4'], CE403_GPU_MEM='1')
     log('cuda_opt_host', kb)
     log('cuda_opt_device', int(re.search(r'gpu_alloc_bytes=(\d+)', err).group(1)) // 1024)

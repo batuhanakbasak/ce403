@@ -1,8 +1,8 @@
 ﻿
-22 Aralık 2026 Salı 12:48:03
+26 Aralık 2026 Cumartesi 13:28:49
+
+
 Microsoft Windows 11 Pro
-
-
 
 
 Name                      : 12th Gen Intel(R) Core(TM) i5-12500H
@@ -13,21 +13,14 @@ NumberOfLogicalProcessors : 16
 
 16802758656
 gcc.exe (Rev4, Built by MSYS2 project) 16.2.0
-Copyright (C) 2026 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-
 nvcc: NVIDIA (R) Cuda compiler driver
 Copyright (c) 2005-2026 NVIDIA Corporation
 Built on Sun_Nov_26_02:20:24_Pacific_Standard_Time_2026
 Cuda compilation tools, release 13.5, V13.5.79
 Build cuda_13.5.r13.5/compiler.39514324_0
 GPU 0: NVIDIA GeForce RTX 4060 Laptop GPU (UUID: GPU-0f748c42-bffa-792d-33f6-385c5be5ddf4)
+driver_version, memory.total [MiB]
+610.91, 8188 MiB
 Intel(R) MPI Library for Windows* OS, Version 2021.20.0 Build 20261208
 Copyright 2003-2026, Intel Corporation.
-
-    gcc -O3 -march=native -Wall -Wextra -fopenmp "$s.c" -o "bin/$(Split-Path $s -Leaf).exe"
-    gcc -O3 -march=native -I "$env:I_MPI_ROOT\include" "src/$s.c" "$env:I_MPI_ROOT\lib\impi.lib" -o "bin/impi/$s.exe"
-    cmd.exe /c "call `"$vc`" && nvcc -arch=sm_89 -O3 src\$s.cu -o bin\$s.exe"
-
-
+CFLAGS: -O3 -march=native -Wall -Wextra -fopenmp ; NVFLAGS: -arch=sm_89 -O3 ; I_MPI_FABRICS=shm
