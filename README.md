@@ -43,27 +43,45 @@ Profiling: `nsys profile -o tiled bin/cuda_opt 100000 100000 <k> 128 4` and
 `ncu --kernel-name opt_kernel --launch-count 5 --set full bin/cuda_opt 100000 100000 <k> 128 4`.
 ## Reproducing the Windows report
 
-The report uses student number 1006761 as a provisional k. Confirm any course-assigned ID before submission. The full-size run is a correctness check. Performance plots use three runs per setting at 10000 by 10000. All programs run on the same laptop. Keep the two data sets separate.
+Results in `report/report.pdf` use project ID k = 1006761, N = M = 100000 and five repetitions per setting, measured on one
+laptop (Intel Core i5-12500H, RTX 4060 Laptop GPU, Windows 11). Older data sets are kept under `logs/old_*` and are not read by
+`scripts/analyze.py`.
 
-From PowerShell in the project root, use MSYS2 GCC on PATH, Visual Studio C++ tools, CUDA 13.5, Python with pip and matplotlib, and MSYS2 Bash. The build script installs Intel MPI locally in bin/impi. Dot-source it to retain the MPI environment. The CUDA architecture is set for the RTX 4060 Laptop GPU.
+Requirements: MSYS2 (GCC, `C:\msys64`), Visual Studio C++ tools, CUDA 13.5, Python 3 with `matplotlib` (the build script
+installs Intel MPI locally in `bin/impi` with pip) and `tectonic` (or any LaTeX) for the PDF. The CUDA architecture in
+`scripts/build_windows.ps1` is `sm_89`; change it for another GPU.
 
-    . .\scripts\build_windows.ps1
+### One command (build, test, measure, profile, plot, report)
+
+From PowerShell in the repository root:
+
+    powershell -ExecutionPolicy Bypass -File scripts/windows_all.ps1
+
+Options: `-Id 1006761 -N 100000 -Reps 5`, `-SkipTests`, `-SkipMeasure`, `-SkipProfile`. The full run takes roughly an hour; do
+not run anything else meanwhile, because concurrent work disturbs the timings. It replaces `logs/windows.log` and
+`logs/memory.log`, so move the old ones away first. The Nsight Compute step needs GPU performance counters enabled for all
+users (NVIDIA Control Panel, Developer, Manage GPU Performance Counters). `bin/impi/Library/bin/mpiexec.exe` is used instead of `mpirun`.
+
+### Step by step
+
+    . .\scripts\build_windows.ps1                       # build all programs into bin\ (dot-source: keeps the MPI environment)
     $env:PATH = "C:\msys64\usr\bin;$env:PATH"
-    C:\msys64\usr\bin\bash.exe tests/run_tests.sh
-    python tests/test_mpi_windows.py
-    python tests/test_analysis.py
-    python scripts/windows_runs.py 1006761 100000 1 --verify
-    python scripts/windows_memory.py 10000 10000 1006761
-    python scripts/windows_runs.py 1006761 10000 3
-    python scripts/analyze.py
-    tectonic report/report.tex
+    bash tests/run_tests.sh                              # CPU and CUDA tests, must end with "0 failed"
+    python tests/test_mpi_windows.py                     # MPI tests with 1, 2, 3, 4, 8 and 12 ranks
+    python tests/test_gpu_windows.py                     # the CUDA cases again, five in parallel
+    python tests/test_analysis.py                        # the analysis script rejects bad logs
+    python scripts/windows_runs.py 1006761 100000 5      # all timings -> logs/windows.log
+    python scripts/windows_memory.py 100000 100000 1006761   # peak memory -> logs/memory.log
+    python scripts/analyze.py                            # logs -> report/figures, report/results.tex, report/summary.md
+    cd report; ..\bin\tectonic.exe report.tex
 
-The Windows MPI binaries live in bin/impi and have their own tests. The Bash suite covers CPU and CUDA. To reproduce the separate test logs, run Bash with NOGPU=1 and then run python tests/test_gpu_windows.py. The latter enumerates the GPU cases in the Bash suite and runs up to five checks in parallel. Do not overlap correctness checks with timing sweeps. The first three arguments to windows_runs.py are ID, square dimension and repetition count. These commands replace the corresponding logs. Archive prior measurements before rerunning. The report narrative, verification table and profile interpretation describe this run and must be updated when inputs change. Analyze only one set of logs at a time. On Linux use an empty logs directory for a fresh experiment.
+Nsight Systems and Nsight Compute for the fastest CUDA setting:
 
-Nsight Systems trace reproduction with nsys on PATH:
+    nsys profile --trace=cuda --sample=none --export=sqlite -o bin/fast bin\cuda_opt.exe 100000 100000 1006761 256 2
+    python scripts/profile.py bin/fast.sqlite fast
+    ncu --kernel-name opt_kernel --launch-skip 292 --launch-count 1 --set full bin\cuda_opt.exe 100000 100000 1006761 256 2
 
-    nsys profile --trace=cuda --sample=none --export=sqlite -o bin/trace bin\cuda_opt.exe 10000 10000 1006761 128 4
-    python scripts/profile.py bin/trace.sqlite
+Do not overlap correctness checks with timing runs. Windows MPI binaries are in `bin/impi`. The Makefile and
+`run_all.sh` above are for Linux (`mpicc`, `mpirun`); they were not used for the reported Windows data.
 
-The original trace is logs/trace.nsys-rep. Nsight Compute access was unavailable (logs/ncu.txt).
-
+The report narrative describes this data set and must be updated when the inputs change.
