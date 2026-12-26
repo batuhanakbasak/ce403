@@ -43,7 +43,7 @@ Profiling: `nsys profile -o tiled bin/cuda_opt 100000 100000 <k> 128 4` and
 `ncu --kernel-name opt_kernel --launch-count 5 --set full bin/cuda_opt 100000 100000 <k> 128 4`.
 ## Reproducing the Windows report
 
-Results in `report/report.pdf` use project ID k = 1006761, N = M = 100000 and five repetitions per setting, measured on one
+Results in `report/report.pdf` use the student number k = 1006761 as a provisional project ID, N = M = 100000 and five repetitions per setting, measured on one
 laptop (Intel Core i5-12500H, RTX 4060 Laptop GPU, Windows 11). Older data sets are kept under `logs/old_*` and are not read by
 `scripts/analyze.py`.
 

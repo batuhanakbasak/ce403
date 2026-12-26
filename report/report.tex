@@ -24,7 +24,7 @@ neighbour. For the graded size $N=M=10^5$ the table has $10^{10}$ cells, or 40\,
 stores only borders of already computed regions. All versions print the best score, its first position in
 row-major order, and the sum of all cells modulo $2^{32}$.
 
-\paragraph{Input.} All experiments use the project ID $k=1006761$. It gives seed $1006761017$, match $+3$, mismatch $-3$ and gap $-5$. Sequence characters are generated independently from their positions.
+\paragraph{Input.} The experiments use my student number, $k=1006761$, as a provisional project ID; a separately assigned ID has not been confirmed. It gives seed $1006761017$, match $+3$, mismatch $-3$ and gap $-5$. Sequence characters are generated independently from their positions.
 
 \paragraph{System.} All measurements used one Windows 11 Pro laptop with an Intel Core i5-12500H (12 cores, 16 logical processors), 16 GB RAM and a GeForce RTX 4060 Laptop GPU. GCC 16.2 compiled CPU code with \texttt{-O3 -march=native} and OpenMP where needed. MPI used Intel MPI 2021.20 with shared memory. NVCC 13.5 targeted \texttt{sm\_89} with \texttt{-O3}.
 
@@ -41,7 +41,6 @@ D3 & 4502 & 99991 & 84623 & 831606271\\\bottomrule
 \end{tabular}
 \end{center}
 \paragraph{Correctness tests.} Starting from a fresh clone, the shell suite ran 2,346 comparisons of the CPU and CUDA versions (public ID 0 cases and random sizes against a full-table reference), with 0 failures. The MPI suite passed 144 comparisons with 1, 2, 3, 4, 8 and 12 ranks, including more ranks than columns. The automated OpenMP cell-wave tests skip the largest public case. The raw evidence is in \texttt{logs/}.
-\clearpage
 \section{Sequential and OpenMP versions}
 \paragraph{Sequential.} Two row buffers, $O(M)$ memory. This version is the baseline of all speedups. It gives
 $t_c=\restc$\,ns per cell.
@@ -113,7 +112,6 @@ The second derivative $2N(\alpha+4\beta)/B_h^3$ is positive, so this is a minimu
 
 With the fitted constants and $P=\resPBh$: $B_h^*=\resBhopt$ and $T(B_h^*)=\resTBhopt$\,s. The best measured value is $B_h=\resBhbest$.
 Measured medians (seconds) were 3.02 ($B_h=16$), 3.15 (32), 3.20 (64), 3.29 (128), 3.20 (256), 3.21 (512), 3.34 (1024), 3.50 (2048) and 3.87 (4096). The predicted optimum (\resBhopt) is near the measured one (\resBhbest), but the model is wrong in level: it predicts \resTBhopt\,s while the best measurement is 3.02\,s, $1.6\times$ longer. Between 16 and 512 the measured curve varies by 9\%. At 4096 only 25 block rows remain for eight ranks. The model assumes that every rank computes at the sequential rate $t_c$; eight concurrent ranks need 3.07\,s at $B_h=256$ against $15.47/8=1.93$\,s for perfect division. The measurements do not show why.
-\clearpage
 \endgroup
 \subsection{Scaling}
 \begin{figure}[!ht]\centering
@@ -138,7 +136,7 @@ Weak scaling kept 12,500 columns per rank. The time was 2.05~s at one rank, 2.03
 \bottomrule\end{tabular}\end{center}
 A full table at this size would require 37.3 GiB. The sequential score buffers alone require $8(M+1)$ bytes.
 
-\clearpage
+
 \section{CUDA versions}
 \paragraph{Naive.} One launch per anti-diagonal and one thread per cell, with three diagonals in global memory. For $N=M=10^5$
 this is $199{,}999$ launches of 50{,}000 cells on average, and each cell needs several global memory accesses. The naive run took 1.957 seconds, or $9.79\,\mu$s per diagonal including launch, computation and the reduction.
@@ -160,7 +158,7 @@ $(\text{score}\ll 32)\mid(2^{32}-1-i)$, whose maximum is the best score with the
 \begin{figure}[!ht]\centering\plot[.6\linewidth]{cuda}\caption{CUDA throughput of the naive, tiled and optimized kernels against the tile height.}\end{figure}
 
 \paragraph{Results.} The square tiled kernel took 191~ms at $T=512$ and 193~ms at $T=256$. At $T=256$ the optimized kernel took 87.9~ms for $K=1$, 79.3~ms for $K=2$, 82.9~ms for $K=4$ and 98.4~ms for $K=8$. The number of tile columns falls from 391 at $K=1$ to 49 at $K=8$, so wider tiles keep threads active longer but leave fewer independent blocks. The fastest setting was $T=256$, $K=2$ (79.3~ms); $T=128$ with $K=4$ (80.6~ms) and $K=2$ (81.3~ms) are within 3\%. This is $24.7\times$ faster than the naive kernel and $2.4\times$ faster than the best square tiles. Appendix~A gives the profile of the fastest setting.
-\clearpage
+
 \section{Extension D3: skewed dependency}
 With the extra term $H[i-1][j+1]+\text{gap}$, cell $(i,j)$ depends on $(i-1,j+1)$, which has the same $i+j$. Cells of one anti-diagonal are no longer
 independent, so the old schedule reads values that may not have been computed yet.
@@ -185,7 +183,6 @@ Version & Setting & Time (s) & GCUPS & Speedup\\\midrule
 \caption{Best median per implementation in the scaling sweeps. OpenMP tiles use $T=512$.}\label{tab:sum}
 \end{table}
 Each time is the median of five runs. The optimized CUDA implementation achieved 126.1 billion cell updates per second, a $195\times$ speedup over the standard sequential baseline. The best OpenMP tiled configuration reached $7.5\times$ and the MPI pipeline $6.5\times$ (12 ranks). In D3 the CUDA tiled version reached $140.7\times$ and the OpenMP tiled version $6.2\times$. The CPU speedups fall below the thread and rank counts, most clearly for MPI above four ranks. The hybrid core layout is one possible cause, but the measurements did not isolate it. The next experiment would pin ranks and threads to the performance cores and repeat the sweeps.
-\clearpage
 \appendix
 \section{GPU profiling}
 \begin{center}\plot[.75\linewidth]{fast}\end{center}
