@@ -12,10 +12,10 @@ Step 'build' { . .\scripts\build_windows.ps1 }
 $env:I_MPI_ROOT = "$pwd\bin\impi\Library"; $env:PATH = "$env:I_MPI_ROOT\bin;$env:PATH"; $env:I_MPI_FABRICS = 'shm'
 if (!$SkipTests) {
     $env:PATH = "C:\msys64\usr\bin;$env:PATH"
-    Step 'shell tests (CPU and CUDA)' { C:\msys64\usr\bin\bash.exe tests/run_tests.sh 2>&1 | Tee-Object logs/shell-tests.txt | Select-Object -Last 3; if ($LASTEXITCODE) {throw 'shell tests'} ; if (-not (Select-String -Path logs/shell-tests.txt -Pattern ' 0 failed')) {throw 'tests failed'} ; $global:LASTEXITCODE = 0 }
-    Step 'MPI tests' { python tests/test_mpi_windows.py 2>&1 | Tee-Object logs/mpi-tests.txt | Select-Object -Last 2 }
-    Step 'GPU tests' { python tests/test_gpu_windows.py 2>&1 | Tee-Object logs/gpu-tests.txt | Select-Object -Last 2 }
-    Step 'analysis tests' { python tests/test_analysis.py 2>&1 | Tee-Object logs/analysis-tests.txt | Select-Object -Last 2 }
+    Step 'shell tests (CPU and CUDA)' { C:\msys64\usr\bin\bash.exe tests/run_tests.sh 2>&1 | Out-File -Encoding utf8 logs/shell-tests.txt; Get-Content logs/shell-tests.txt -Tail 3; if ($LASTEXITCODE) {throw 'shell tests'} ; if (-not (Select-String -Path logs/shell-tests.txt -Pattern ' 0 failed')) {throw 'tests failed'} ; $global:LASTEXITCODE = 0 }
+    Step 'MPI tests' { python tests/test_mpi_windows.py 2>&1 | Out-File -Encoding utf8 logs/mpi-tests.txt; Get-Content logs/mpi-tests.txt -Tail 2 }
+    Step 'GPU tests' { python tests/test_gpu_windows.py 2>&1 | Out-File -Encoding utf8 logs/gpu-tests.txt; Get-Content logs/gpu-tests.txt -Tail 2 }
+    Step 'analysis tests' { python tests/test_analysis.py 2>&1 | Out-File -Encoding utf8 logs/analysis-tests.txt; Get-Content logs/analysis-tests.txt -Tail 2 }
 }
 if (!$SkipMeasure) {
     Step 'hardware' { powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows_hardware.ps1 }
